@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function validateForm() {
+            var x = document.forms["myForm"]["fname"].value;
+            if (x == ""){
+                alert("Name must be filled out.");
+                return false;
+            }
+            
+        }
+        function myFunction() {
+        var inpObj = document.getElementById("id1");
+        if (!inpObj.checkValidity()) {
+            document.getElementById("result").innerHTML = inpObj.validationMessage;
+        } else {
+            document.getElementById("result").innerHTML = "Input Ok"
+        }
+     }
+    </script>
+    
+</head>
+<body>
+    <p>enter this form to log in</p>
+    <form name="myForm" onsubmit="validateForm()">
+        Name: <input type="text" name="fname"><input type="submit" value="log in">
+        <p id="message"></p>
+        <input id="id1" type="number"  min="18" max="45" required> <button onclick="myFunction()">OK</button>
+    <p id="result"></p>
+    </form>
+
+</body>
+</html>
